@@ -12,7 +12,7 @@
 /path/to/the/repo/colombia/data/original/banco_republica/miscellaneous/tasa_monetaria.xlsx
 ```
 
-**tasa_colocacion**: Go to this [page](https://suameca.banrep.gov.co/descarga-multiple-de-datos/), now go to "Tasas de interés y sector financiero", "Tasas de interés" and download "Tasa de interés de colocación Total, mensual", then store it at:
+**tasa_colocacion**: Go to this [page](https://suameca.banrep.gov.co/descarga-multiple-de-datos/), now go to "Tasas de interés y sector financiero", "Tasas de interés" and download "Tasa de interés de colocación Total, Promedio mensual de datos semanales ", then store it at:
 ```bash
 /path/to/the/repo/colombia/data/original/banco_republica/miscellaneous/tasa_colocacion.xlsx
 ```
