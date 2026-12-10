@@ -1,8 +1,9 @@
 import pandas as pd
+GZIP = {"method": "gzip", "mtime": 0}  # mtime=0: re-runs write identical bytes, so git sees no spurious changes
 
 path_in = "../data/original/datos_abiertos/Entradas_de_extranjeros_a_Colombia_20260520.csv"
 path_out = "../data/original/datos_abiertos/Salidas_de_colombianos_desde_el_territorio_nacional_20260520.csv"
-path_save = "../data/datos_abiertos/migration.csv"
+path_save = "../data/datos_abiertos/migration.csv.gz"
 
 MONTH_MAP = {
     "Enero": 1, "Febrero": 2, "Marzo": 3, "Abril": 4,
@@ -48,5 +49,5 @@ merged[int_cols] = merged[int_cols].fillna(0).astype(int)
 
 merged = merged.sort_values(["Fecha", "País"]).reset_index(drop=True)
 
-merged.to_csv(path_save, index=False)
+merged.to_csv(path_save, index=False, compression=GZIP)
 print(f"Saved {len(merged)} rows → {path_save}")

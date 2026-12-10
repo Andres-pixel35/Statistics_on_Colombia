@@ -37,12 +37,12 @@ with header_left:
 last_updated_dates = []
 
 # --- GDP ---
-real_annual = load_banco_annual(BASE_DIR / "data/banco_republica/GDP/real_annual.csv").set_index("Fecha")
+real_annual = load_banco_annual(BASE_DIR / "data/banco_republica/GDP/real_annual.csv.gz").set_index("Fecha")
 latest_year = real_annual.index[-1]
 annual_growth = float(real_annual.loc[latest_year, "Crecimiento"])
 
 quarter_growth_series = variable_growth(
-    load_csv(BASE_DIR / "data/dane/GDP/spend/summarize.csv", dtype=str),
+    load_csv(BASE_DIR / "data/dane/GDP/spend/summarize.csv.gz", dtype=str),
     "Producto Interno Bruto",
     "quarter",
 )
@@ -61,7 +61,7 @@ gdp_cfg = {
 }
 
 # --- CPI ---
-cpi = to_datatime(load_csv(BASE_DIR / "data/banco_republica/CPI/city/Total_Nacional.csv"), dayfirst=False)
+cpi = to_datatime(load_csv(BASE_DIR / "data/banco_republica/CPI/city/Total_Nacional.csv.gz"), dayfirst=False)
 cpi_date = cpi.index[-1]
 cpi_value = cpi.loc[cpi_date, "Variación anual (%)"]
 year_ago_date = cpi_date - pd.DateOffset(years=1)
@@ -83,7 +83,7 @@ cpi_cfg = {
 }
 
 # --- Unemployment ---
-unemployment = to_datatime(load_csv(BASE_DIR / "data/banco_republica/unemployment/unemployment.csv"), dayfirst=True)
+unemployment = to_datatime(load_csv(BASE_DIR / "data/banco_republica/unemployment/unemployment.csv.gz"), dayfirst=True)
 unemp_date = unemployment.index[-1]
 unemp_value = unemployment.loc[unemp_date, "Tasa de desempleo"]
 year_ago_date = unemp_date - pd.DateOffset(years=1)
@@ -105,7 +105,7 @@ unemployment_cfg = {
 }
 
 # --- ISE ---
-ise_total = ise_long(load_csv(BASE_DIR / "data/dane/ISE/original/tasas_anuales.csv"))
+ise_total = ise_long(load_csv(BASE_DIR / "data/dane/ISE/original/tasas_anuales.csv.gz"))
 ise_total = ise_total[ise_total["Concepto"] == "Indicador de Seguimiento a la Economía"].sort_values(["Fecha", "Mes"])
 ise_latest = ise_total.iloc[-1]
 ise_prev_year_row = ise_total[(ise_total["Fecha"] == ise_latest["Fecha"] - 1) & (ise_total["Mes"] == ise_latest["Mes"])]
@@ -126,7 +126,7 @@ ise_cfg = {
 }
 
 # --- Exchange Rate ---
-trm = to_datatime(load_csv(BASE_DIR / "data/banco_republica/miscellaneous/trm.csv"), dayfirst=False)
+trm = to_datatime(load_csv(BASE_DIR / "data/banco_republica/miscellaneous/trm.csv.gz"), dayfirst=False)
 trm_date = trm.index[-1]
 trm_value = trm.loc[trm_date, "trm"]
 month_ago_value = trm["trm"].asof(trm_date - pd.DateOffset(months=1))
@@ -146,7 +146,7 @@ exchange_rate_cfg = {
 }
 
 # --- Monetary Policy Rate ---
-policy_rate = to_datatime(load_csv(BASE_DIR / "data/banco_republica/miscellaneous/tasa_monetaria.csv"), dayfirst=True)
+policy_rate = to_datatime(load_csv(BASE_DIR / "data/banco_republica/miscellaneous/tasa_monetaria.csv.gz"), dayfirst=True)
 rate = policy_rate["Tasa (%)"]
 changes = rate[rate != rate.shift()]
 policy_date, policy_value = changes.index[-1], changes.iloc[-1]
@@ -164,10 +164,10 @@ policy_rate_cfg = {
 }
 
 # --- Misery Index ---
-lending_df = to_datatime(load_csv(BASE_DIR / "data/banco_republica/miscellaneous/tasa_colocacion.csv"), dayfirst=True)
-misery_gdp_growth_by_year = gdp_per_capita_growth(BASE_DIR / "data/banco_republica/GDP/real_annual.csv")
+lending_df = to_datatime(load_csv(BASE_DIR / "data/banco_republica/miscellaneous/tasa_colocacion.csv.gz"), dayfirst=True)
+misery_gdp_growth_by_year = gdp_per_capita_growth(BASE_DIR / "data/banco_republica/GDP/real_annual.csv.gz")
 misery_unemployment = load_desestacionalizado_unemployment(
-    str(BASE_DIR / "data/dane/job_market/desestacionalizado/total.csv")
+    str(BASE_DIR / "data/dane/job_market/desestacionalizado/total.csv.gz")
 )["Tasa de desempleo"]
 misery_series = rf.misery_index_annual(
     misery_unemployment, cpi["Variación anual (%)"], lending_df["Tasa (%)"], misery_gdp_growth_by_year,
@@ -192,7 +192,7 @@ misery_cfg = {
 
 # --- Public Debt (% of GDP) ---
 gdp_nominal = dbf.gdp_millions(dg.NOMINAL_ANNUAL_PATH)
-saldos = to_datatime(load_csv(BASE_DIR / "data/hacienda/debt/saldos/saldos.csv"), dayfirst=False)
+saldos = to_datatime(load_csv(BASE_DIR / "data/hacienda/debt/saldos/saldos.csv.gz"), dayfirst=False)
 latest_gdp_year = max(y for y in gdp_nominal.index.astype(int) if y in saldos.index.year)
 debt_latest_row = saldos[saldos.index.year == latest_gdp_year].iloc[-1]
 debt_pct = dbf.to_gdp_pct(debt_latest_row["Deuda total"], gdp_nominal, year=latest_gdp_year)
@@ -221,7 +221,7 @@ debt_gdp_cfg = {
 }
 
 # --- Productivity ---
-productivity_df = load_csv(BASE_DIR / "data/dane/productivity/laboral/por_persona_empleada.csv")
+productivity_df = load_csv(BASE_DIR / "data/dane/productivity/laboral/por_persona_empleada.csv.gz")
 productivity_series = pf.productivity_pivot(
     productivity_df, {"Labor productivity per employed person": "productividad laboral por persona empleada (%)"},
 )["Labor productivity per employed person"]
@@ -244,7 +244,7 @@ productivity_cfg = {
 }
 
 # --- Minimum Wage ---
-wage_df = load_csv(BASE_DIR / "data/banco_republica/miscellaneous/salario_minimo.csv")
+wage_df = load_csv(BASE_DIR / "data/banco_republica/miscellaneous/salario_minimo.csv.gz")
 wage_series = wage_df.set_index("Fecha")["Salario"]
 wage_year = wage_series.index[-1]
 wage_value = wage_series.iloc[-1]
@@ -294,7 +294,7 @@ debt_avg_life_cfg = _indicator_cfg("Debt Average Life", "Vida media - Deuda tota
 debt_avg_coupon_cfg = _indicator_cfg("Debt Average Coupon", "Cupón promedio (%) - Deuda Total", "#dc2626", "%")
 
 # --- Fiscal Deficit (% of GDP) ---
-deficit_values, _ = dff.load_deficit(dg_def.DEFICIT_BASE / "anual" / "balance_pib.csv", dated=False)
+deficit_values, _ = dff.load_deficit(dg_def.DEFICIT_BASE / "anual" / "balance_pib.csv.gz", dated=False)
 deficit_series = deficit_values["4. deficit o superavit total"].dropna()
 deficit_value = deficit_series.iloc[-1]
 # Series is negative for a deficit (§1.9 of the deficit guide), so a rising value
@@ -333,13 +333,13 @@ def _poverty_cfg(cfg):
 
 
 poverty_cfg = _poverty_cfg({"title": "Monetary Poverty", "accent": "#7c3aed",
-                            "relpath": "pobreza_monetaria/incidencia.csv",
+                            "relpath": "pobreza_monetaria/incidencia.csv.gz",
                             "value_fmt": (".1f", "%"), "delta_fmt": ("+.1f", "pp")})
 extreme_poverty_cfg = _poverty_cfg({"title": "Extreme Poverty", "accent": "#7c3aed",
-                                    "relpath": "pobreza_extrema/incidencia.csv",
+                                    "relpath": "pobreza_extrema/incidencia.csv.gz",
                                     "value_fmt": (".1f", "%"), "delta_fmt": ("+.1f", "pp")})
 gini_cfg = _poverty_cfg({"title": "Gini Coefficient", "accent": "#7c3aed",
-                         "relpath": "gini/gini.csv",
+                         "relpath": "gini/gini.csv.gz",
                          "value_fmt": (".3f", ""), "delta_fmt": ("+.3f", "")})
 
 # --- Population ---
@@ -404,7 +404,7 @@ deaths_cfg = {
 }
 
 # --- Net Migration ---
-migration_series = load_csv(BASE_DIR / "data/world_bank/net_migration.csv").set_index("Fecha")["Migration"].astype(int)
+migration_series = load_csv(BASE_DIR / "data/world_bank/net_migration.csv.gz").set_index("Fecha")["Migration"].astype(int)
 migration_year = migration_series.index[-1]
 migration_value = migration_series.iloc[-1]
 migration_delta, migration_delta_good = None, None

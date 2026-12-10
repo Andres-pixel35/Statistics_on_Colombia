@@ -6,6 +6,7 @@ import unicodedata
 import subprocess
 import pandas as pd
 from xlrd.biffh import XLRDError
+GZIP = {"method": "gzip", "mtime": 0}  # mtime=0: re-runs write identical bytes, so git sees no spurious changes
 
 src_dir = "../data/original/dane/borns"
 out_dir = "../data/dane/borns"
@@ -167,15 +168,15 @@ def main():
         print(f"{year}: total_nacional={national['total_nacional']}, age_rows={len(age_df)}")
 
     total_df = pd.DataFrame(totals).set_index("year")
-    total_df.to_csv(os.path.join(out_dir, "births_total.csv"))
+    total_df.to_csv(os.path.join(out_dir, "births_total.csv.gz"), compression=GZIP)
     pd.concat(ages, ignore_index=True).to_csv(
-        os.path.join(out_dir, "births_by_mother_age.csv"), index=False)
+        os.path.join(out_dir, "births_by_mother_age.csv.gz"), index=False, compression=GZIP)
     pd.concat(depts, ignore_index=True).to_csv(
-        os.path.join(out_dir, "births_by_department.csv"), index=False)
+        os.path.join(out_dir, "births_by_department.csv.gz"), index=False, compression=GZIP)
     pd.concat(munis, ignore_index=True).to_csv(
-        os.path.join(out_dir, "births_by_municipality.csv"), index=False)
+        os.path.join(out_dir, "births_by_municipality.csv.gz"), index=False, compression=GZIP)
     pd.concat(edus, ignore_index=True).to_csv(
-        os.path.join(out_dir, "births_by_education.csv"), index=False)
+        os.path.join(out_dir, "births_by_education.csv.gz"), index=False, compression=GZIP)
 
     print(f"Saved 5 CSVs to {out_dir} ({len(years)} years; 4/5/6 cover 2019-2026)")
 

@@ -2,14 +2,14 @@ from generalities.function import BASE_DIR, SeriesSpec
 
 CONCEPTS = {"Total Debt": "Deuda total", "Internal Debt": "Deuda interna", "External Debt": "Deuda externa"}
 TOTAL_SPEC = SeriesSpec(CONCEPTS["Total Debt"], "Total Debt")
-NOMINAL_ANNUAL_PATH = BASE_DIR / "data/banco_republica/GDP/nominal_annual.csv"
-PERFIL_PATH = BASE_DIR / "data/hacienda/debt/perfil/perfil_total.csv"
+NOMINAL_ANNUAL_PATH = BASE_DIR / "data/banco_republica/GDP/nominal_annual.csv.gz"
+PERFIL_PATH = BASE_DIR / "data/hacienda/debt/perfil/perfil_total.csv.gz"
 PERIODO_EN = {"Amortizaciones": "Amortization", "Intereses": "Interest", "Total": "Total"}
 
 FUENTE_PATHS = {
-    "Internal": BASE_DIR / "data/hacienda/debt/fuente/fuente_interna.csv",
-    "External": BASE_DIR / "data/hacienda/debt/fuente/fuente_externa.csv",
-    "Total": BASE_DIR / "data/hacienda/debt/fuente/fuente_total.csv",
+    "Internal": BASE_DIR / "data/hacienda/debt/fuente/fuente_interna.csv.gz",
+    "External": BASE_DIR / "data/hacienda/debt/fuente/fuente_externa.csv.gz",
+    "Total": BASE_DIR / "data/hacienda/debt/fuente/fuente_total.csv.gz",
 }
 
 FUENTE_TERMS = {
@@ -33,9 +33,9 @@ FUENTE_TERMS = {
 }
 
 TASA_PATHS = {
-    "Internal": BASE_DIR / "data/hacienda/debt/tasa/tasa_interna.csv",
-    "External": BASE_DIR / "data/hacienda/debt/tasa/tasa_externa.csv",
-    "Total": BASE_DIR / "data/hacienda/debt/tasa/tasa_total.csv",
+    "Internal": BASE_DIR / "data/hacienda/debt/tasa/tasa_interna.csv.gz",
+    "External": BASE_DIR / "data/hacienda/debt/tasa/tasa_externa.csv.gz",
+    "Total": BASE_DIR / "data/hacienda/debt/tasa/tasa_total.csv.gz",
 }
 
 TASA_TERMS = {
@@ -49,9 +49,9 @@ TASA_TERMS = {
 }
 
 MONEDA_PATHS = {
-    "Internal": BASE_DIR / "data/hacienda/debt/moneda/moneda_interna.csv",
-    "External": BASE_DIR / "data/hacienda/debt/moneda/moneda_externa.csv",
-    "Total": BASE_DIR / "data/hacienda/debt/moneda/moneda_total.csv",
+    "Internal": BASE_DIR / "data/hacienda/debt/moneda/moneda_interna.csv.gz",
+    "External": BASE_DIR / "data/hacienda/debt/moneda/moneda_externa.csv.gz",
+    "Total": BASE_DIR / "data/hacienda/debt/moneda/moneda_total.csv.gz",
 }
 
 MONEDA_TERMS = {
@@ -69,7 +69,7 @@ MONEDA_TERMS = {
     },
 }
 
-INDICADORES_PATH = BASE_DIR / "data/hacienda/debt/indicadores/indicadores.csv"
+INDICADORES_PATH = BASE_DIR / "data/hacienda/debt/indicadores/indicadores.csv.gz"
 
 INDICADORES_TERMS = {
     "Duration": {

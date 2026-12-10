@@ -6,24 +6,24 @@ VIEW = ["Indicators", "Household Profile", "By Sex"]
 
 # paths keys ARE the "Type" selectbox options -> Gini/Income collapse to one option
 METRICS = {
-    "Poverty Incidence": {"paths": {"Monetary": "pobreza_monetaria/incidencia.csv",
-                                    "Extreme":  "pobreza_extrema/incidencia.csv"},
+    "Poverty Incidence": {"paths": {"Monetary": "pobreza_monetaria/incidencia.csv.gz",
+                                    "Extreme":  "pobreza_extrema/incidencia.csv.gz"},
                           "unit": "% of population", "fmt": ",.1f"},
-    "People in Poverty": {"paths": {"Monetary": "pobreza_monetaria/personas.csv",
-                                    "Extreme":  "pobreza_extrema/personas.csv"},
+    "People in Poverty": {"paths": {"Monetary": "pobreza_monetaria/personas.csv.gz",
+                                    "Extreme":  "pobreza_extrema/personas.csv.gz"},
                           "unit": "Millions of people", "fmt": ",.2f", "scale": 1000},
-    "Poverty Gap":       {"paths": {"Monetary": "brecha/brecha_monetaria.csv",
-                                    "Extreme":  "brecha/brecha_extrema.csv"},
+    "Poverty Gap":       {"paths": {"Monetary": "brecha/brecha_monetaria.csv.gz",
+                                    "Extreme":  "brecha/brecha_extrema.csv.gz"},
                           "unit": "%", "fmt": ",.1f"},
-    "Poverty Severity":  {"paths": {"Monetary": "severidad/severidad_monetaria.csv",
-                                    "Extreme":  "severidad/severidad_extrema.csv"},
+    "Poverty Severity":  {"paths": {"Monetary": "severidad/severidad_monetaria.csv.gz",
+                                    "Extreme":  "severidad/severidad_extrema.csv.gz"},
                           "unit": "%", "fmt": ",.1f"},
-    "Poverty Line":      {"paths": {"Monetary": "lineas_pobreza/linea_pobreza.csv",
-                                    "Extreme":  "lineas_pobreza/linea_pobreza_extrema.csv"},
+    "Poverty Line":      {"paths": {"Monetary": "lineas_pobreza/linea_pobreza.csv.gz",
+                                    "Extreme":  "lineas_pobreza/linea_pobreza_extrema.csv.gz"},
                           "unit": "COP per person per month", "fmt": ",.0f"},
-    "Gini Coefficient":  {"paths": {"Monetary": "gini/gini.csv"},
+    "Gini Coefficient":  {"paths": {"Monetary": "gini/gini.csv.gz"},
                           "unit": "Gini (0–1)", "fmt": ",.3f"},
-    "Per-capita Income": {"paths": {"Monetary": "ingreso_percapita/ingreso_percapita.csv"},
+    "Per-capita Income": {"paths": {"Monetary": "ingreso_percapita/ingreso_percapita.csv.gz"},
                           "unit": "COP per month", "fmt": ",.0f"},
 }
 
@@ -58,8 +58,8 @@ CITY_DPTO = {
 }
 
 PROFILE_FILES = {"Household Head": "perfil_jefe", "Household": "perfil_hogar"}
-PROFILE_TYPES = {"Monetary": "incidencia_pobreza.csv",
-                 "Extreme": "incidencia_pobreza_extrema.csv"}
+PROFILE_TYPES = {"Monetary": "incidencia_pobreza.csv.gz",
+                 "Extreme": "incidencia_pobreza_extrema.csv.gz"}
 
 GRUPO_EN = {
     "Total": "Total",

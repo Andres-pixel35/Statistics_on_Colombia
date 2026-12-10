@@ -1,11 +1,11 @@
 from generalities.function import BASE_DIR
 
 DEATHS_PATHS = {
-    "total":         BASE_DIR / "data/dane/deaths/total.csv",
-    "area_age":      BASE_DIR / "data/dane/deaths/area_grupo_edad.csv",
-    "dept_death":    BASE_DIR / "data/dane/deaths/departamento_muerte.csv",
-    "dept_residence": BASE_DIR / "data/dane/deaths/departamento_residencia.csv",
-    "muni_residence": BASE_DIR / "data/dane/deaths/departamento_municipio_residencia.csv",
+    "total":         BASE_DIR / "data/dane/deaths/total.csv.gz",
+    "area_age":      BASE_DIR / "data/dane/deaths/area_grupo_edad.csv.gz",
+    "dept_death":    BASE_DIR / "data/dane/deaths/departamento_muerte.csv.gz",
+    "dept_residence": BASE_DIR / "data/dane/deaths/departamento_residencia.csv.gz",
+    "muni_residence": BASE_DIR / "data/dane/deaths/departamento_municipio_residencia.csv.gz",
 }
 
 DEATHS_COMPARE = ["Gender", "Age Group", "Area", "Department", "Municipality", "Cause (Top 5)", "Cause (Compare)"]

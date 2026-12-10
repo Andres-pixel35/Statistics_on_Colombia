@@ -2,6 +2,7 @@ import sys
 import os
 import re
 import pandas as pd
+GZIP = {"method": "gzip", "mtime": 0}  # mtime=0: re-runs write identical bytes, so git sees no spurious changes
 
 SRC = "../data/original/dane/population"
 OUT = "../data/dane/population"
@@ -140,8 +141,8 @@ def main():
     df = df[cols]
 
     os.makedirs(OUT, exist_ok=True)
-    out_path = os.path.join(OUT, f"{category}.csv")
-    df.to_csv(out_path, index=False)
+    out_path = os.path.join(OUT, f"{category}.csv.gz")
+    df.to_csv(out_path, index=False, compression=GZIP)
     print(f"Saved {len(df)} rows → {out_path}")
 
 

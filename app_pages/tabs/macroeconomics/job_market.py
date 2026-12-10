@@ -19,7 +19,7 @@ DEPT_GEOJSON_PATH = BASE_DIR / "data/dane/geo/colombia_departments.geojson"
 DEPT_FEATURE_KEY = "properties.DPTO"
 REGION_BASE = str(BASE_DIR / "data/dane/job_market/regiones") + "/"
 CHILD_LABOR_BASE = str(BASE_DIR / "data/dane/job_market/infantil") + "/"
-DESEST_UNEMPLOYMENT_PATH = str(BASE_DIR / "data/dane/job_market/desestacionalizado/total.csv")
+DESEST_UNEMPLOYMENT_PATH = str(BASE_DIR / "data/dane/job_market/desestacionalizado/total.csv.gz")
 REGION_GEOJSON_PATH = BASE_DIR / "data/dane/geo/colombia_regions.geojson"
 REGION_FEATURE_KEY = "properties.region"
 
@@ -164,7 +164,7 @@ def render_job_market(unemployment_df: pd.DataFrame) -> None:
     if stem == "total" and not st.session_state.get("lf_percent", False):
         terms = {k: v for k, v in terms.items() if k != jm.TGP_CONCEPT}
 
-    data = load_csv(f"{LABOR_FORCE_BASE}{stem}.csv")
+    data = load_csv(f"{LABOR_FORCE_BASE}{stem}.csv.gz")
 
     prev_compare = st.session_state.get("lf_gender_compare", False)
     with col3:
@@ -287,7 +287,7 @@ def _inf_prep(df: pd.DataFrame) -> pd.DataFrame:
 def _inf_total_load(stem: str, cfg: dict, sexo_sp: str = None) -> pd.DataFrame:
     """Load a total-like informality file, keep Total-nacional rows (case-insensitive) and,
     when `cfg["miles"]`, the absolute "(en miles)" Grupo. `sexo_sp` filters the Sexo column."""
-    df = load_csv(f"{INFORMALITY_BASE}{stem}.csv")
+    df = load_csv(f"{INFORMALITY_BASE}{stem}.csv.gz")
     df = df[df["Perspectiva"].str.lower() == "total nacional"].copy()
     if cfg["miles"]:
         df = df[df["Grupo"].str.contains("en miles")]
@@ -342,7 +342,7 @@ def render_informality() -> None:
         denom_sp = "Población ocupada"
         denom_df = None
     else:
-        grouped = _inf_prep(load_csv(f"{INFORMALITY_BASE}{stem}.csv"))
+        grouped = _inf_prep(load_csv(f"{INFORMALITY_BASE}{stem}.csv.gz"))
         group_sp = jm.INFORMALITY_GROUP[scope]
         data = grouped[grouped["Grupo"] == group_sp]
         compare_df = grouped              # group-compare helper filters per Grupo
@@ -481,7 +481,7 @@ def render_departments() -> None:
             gender = st.selectbox(t("Gender:"), list(jm.DEPT_GENDER_FILES.keys()),
                                   disabled=prev_compare, format_func=t)
     stem = "ramas_actividad" if branch else jm.DEPT_GENDER_FILES[gender]
-    df = load_csv(f"{DEPT_BASE}{stem}.csv")
+    df = load_csv(f"{DEPT_BASE}{stem}.csv.gz")
     years = sorted(df["Fecha"].unique())
 
     if chart_type == "Map":
@@ -530,7 +530,7 @@ def render_departments() -> None:
     if compare:  # Men vs Women for one concept, departments summed
         cols = {}
         for lbl, g in (("Men", "hombres"), ("Women", "mujeres")):
-            gdf = _filter(load_csv(f"{DEPT_BASE}{g}.csv"))
+            gdf = _filter(load_csv(f"{DEPT_BASE}{g}.csv.gz"))
             cols[lbl] = mf.dept_jm_pivot(gdf, [concept_sp], denom_sp, percent=percent).iloc[:, 0]
         series = pd.DataFrame(cols)
         info = [f"{t(concept_label)} ({t('Men vs Women')}) — {scope}", "Year", metric]
@@ -602,7 +602,7 @@ def render_regions() -> None:
     compare = chart_type != "Map" and prev_compare  # widget rendered at the bottom of the sidebar
 
     # Total -> total.csv (no Sexo column); Men / Women / Compare -> sexo.csv.
-    df = mf.region_norm(load_csv(f"{REGION_BASE}{'sexo' if gender_sx or compare else 'total'}.csv"))
+    df = mf.region_norm(load_csv(f"{REGION_BASE}{'sexo' if gender_sx or compare else 'total'}.csv.gz"))
     if gender_sx and not compare:
         df = df[df["Sexo"] == gender_sx]
     years = sorted(df["Fecha"].unique())
@@ -706,7 +706,7 @@ def render_child_labor() -> None:
     stem = jm.CHILD_LABOR_FILES[file_label]
 
     # Both-sexes 5–17 minor count from total.csv: gender-share denom (Total) AND horas denom.
-    tot = load_csv(f"{CHILD_LABOR_BASE}total.csv")
+    tot = load_csv(f"{CHILD_LABOR_BASE}total.csv.gz")
     all_minors = tot[(tot["Perspectiva"] == "Total nacional")
                      & (tot["Concepto"] == jm.CHILD_LABOR_ALL_MINORS)].set_index("Fecha")["Valor"]
     total_pop = tot[(tot["Perspectiva"] == "Total nacional")
@@ -723,7 +723,7 @@ def render_child_labor() -> None:
         scope = gender
         # Total -> total.csv; Men/Women/Compare -> sexo.csv (gender-prefixed concepts).
         use_sexo = bool(gender_sx) or prev_compare
-        df = load_csv(f"{CHILD_LABOR_BASE}{'sexo' if use_sexo else 'total'}.csv")
+        df = load_csv(f"{CHILD_LABOR_BASE}{'sexo' if use_sexo else 'total'}.csv.gz")
         df = df[df["Perspectiva"] == "Total nacional"]
         if gender_sx and not prev_compare:
             df = df[df["Sexo"] == gender_sx]
@@ -735,33 +735,33 @@ def render_child_labor() -> None:
             group = st.selectbox(t("Group:"), list(jm.CHILD_AGE_GROUPS.keys()), disabled=prev_compare)
         band_sp = jm.CHILD_AGE_GROUPS[group]
         scope = group
-        df = load_csv(f"{CHILD_LABOR_BASE}edad.csv")
+        df = load_csv(f"{CHILD_LABOR_BASE}edad.csv.gz")
         df = df[df["Perspectiva"] == "Total nacional"]
         concept_options = list(jm.CHILD_AGE_CONCEPTS)
     elif stem == "horas":
         compare_key = None
-        df = load_csv(f"{CHILD_LABOR_BASE}horas.csv")
+        df = load_csv(f"{CHILD_LABOR_BASE}horas.csv.gz")
         df = df[df["Perspectiva"] == "Total nacional"]
         concept_options = list(jm.CHILD_HOURS_CONCEPTS)
     elif stem == "asistencia_escolar":
         compare_key = None
-        df = load_csv(f"{CHILD_LABOR_BASE}asistencia_escolar.csv")
+        df = load_csv(f"{CHILD_LABOR_BASE}asistencia_escolar.csv.gz")
         df = df[(df["Perspectiva"] == "Total nacional")
                 & (df["Grupo"] == jm.CHILD_ASISTENCIA_GROUP)]
         concept_options = list(jm.CHILD_ASISTENCIA_CONCEPTS)
     elif stem == "ingreso":
         compare_key = None
-        df = load_csv(f"{CHILD_LABOR_BASE}ingreso.csv")
+        df = load_csv(f"{CHILD_LABOR_BASE}ingreso.csv.gz")
         df = df[df["Perspectiva"] == "Total nacional"]
         concept_options = list(jm.CHILD_INGRESO_CONCEPTS)
     elif stem == "razon":
         compare_key = None
-        df = load_csv(f"{CHILD_LABOR_BASE}razon.csv")
+        df = load_csv(f"{CHILD_LABOR_BASE}razon.csv.gz")
         df = df[df["Perspectiva"] == "Total nacional"]
         concept_options = list(jm.CHILD_RAZON_CONCEPTS)
     elif stem == "rama_actividad":
         compare_key = None
-        df = load_csv(f"{CHILD_LABOR_BASE}rama_actividad.csv")
+        df = load_csv(f"{CHILD_LABOR_BASE}rama_actividad.csv.gz")
         df = df[df["Perspectiva"] == "Total nacional"]
         concept_options = list(jm.CHILD_RAMA_CONCEPTS)
     elif stem == "actividades_sexo":  # gender via Sexo column (mirror total)
@@ -771,13 +771,13 @@ def render_child_labor() -> None:
             gender = st.selectbox(t("Gender:"), list(jm.REGION_GENDER.keys()), disabled=prev_compare, format_func=t)
         gender_sx = jm.REGION_GENDER[gender]   # None / Hombres / Mujeres
         scope = gender
-        df = load_csv(f"{CHILD_LABOR_BASE}actividades_sexo.csv")
+        df = load_csv(f"{CHILD_LABOR_BASE}actividades_sexo.csv.gz")
         if not prev_compare:                   # compare needs all sexes
             df = df[df["Sexo"] == (gender_sx or "Total")]
         concept_options = list(jm.CHILD_ACT_CONCEPTS)
     else:  # posicion
         compare_key = None
-        df = load_csv(f"{CHILD_LABOR_BASE}posicion.csv")
+        df = load_csv(f"{CHILD_LABOR_BASE}posicion.csv.gz")
         df = df[df["Perspectiva"] == "Total nacional"]
         concept_options = list(jm.CHILD_POSICION_CONCEPTS)
 

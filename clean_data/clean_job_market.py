@@ -3,6 +3,7 @@ import re
 import openpyxl
 import pandas as pd
 from generalities.function import norm
+GZIP = {"method": "gzip", "mtime": 0}  # mtime=0: re-runs write identical bytes, so git sees no spurious changes
 
 src_dir = "./data/original/dane/job_market"
 out_dir = "./data/dane/job_market"
@@ -365,9 +366,9 @@ def main():
             default_sexo = FILE_SEXO.get((cfg["file"], idx), "Total")
             out = parse_sheet(df, cfg["dim"], default_sexo, read_bold(path, idx))
             out = drop_dead_columns(out, cfg["dim"])
-            out.to_csv(os.path.join(folder, name + ".csv"), index=False)
+            out.to_csv(os.path.join(folder, name + ".csv.gz"), index=False, compression=GZIP)
             total_csv += 1
-            print(f"{cfg['folder']}/{name}.csv: {len(out)} rows")
+            print(f"{cfg['folder']}/{name}.csv.gz: {len(out)} rows")
     print(f"\nSaved {total_csv} CSVs to {out_dir}")
 
 

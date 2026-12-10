@@ -36,6 +36,10 @@ Now store it as a csv at
 ```bash
 /path/to/the/repo/colombia/data/banco_republica/CPI/inflacion_15.csv
 ```
+Then compress it; this replaces the `.csv` with the `.csv.gz` the app reads (`-n` keeps the output identical on re-runs, `-f` overwrites the previous `.csv.gz`):
+```bash
+gzip -nf /path/to/the/repo/colombia/data/banco_republica/CPI/inflacion_15.csv
+```
 
 **City**: Open the excel file, delete the first 4 rows, go to the bottom of the file and delete the extra row generated automatically by Banco de la República. Then store it at 
 ```bash
@@ -46,7 +50,7 @@ Now go to the directory *clean_data*, open the file *inflation_clean.py*, make s
 # run from inside clean_data/ (relative paths)
 python inflation_clean.py
 ```
-Cleaned output lands at `data/banco_republica/CPI/city/*.csv` (one file per city). Finally go to the directory *city*, remove "Bogotá,_D.C.csv" and delete the extra dot in the new Bogota's file.
+Cleaned output lands at `data/banco_republica/CPI/city/*.csv.gz` (one gzipped file per city). Finally go to the directory *city*, remove "Bogotá,_D.C.csv.gz" and delete the extra dot in the new Bogota's file.
 
 **spend_category**: Open the excel file, delete the first 4 rows, go to the bottom of the file and delete the extra row generated automatically by Banco de la República. Then store it at 
 ```bash
@@ -57,7 +61,7 @@ Now go to the directory *clean_data*, open the file *inflation_clean.py*, make s
 # run from inside clean_data/ (relative paths)
 python inflation_clean.py
 ```
-Cleaned output lands at `data/banco_republica/CPI/spend_category/*.csv` (one file per spend category).
+Cleaned output lands at `data/banco_republica/CPI/spend_category/*.csv.gz` (one gzipped file per spend category).
 
 **Inflation 20**: Open the excel file, then delete the second row and replace "Inflación núcleo 20(Dato fin de mes)" with "Inflación". Afterwards, go to the bottom of the file and delete the extra row generated automatically by Banco de la República. Finally, select all the values from the secon column, press "Ctrl + h" and replace "," with ".".
 
@@ -65,10 +69,18 @@ Now store it as a csv at
 ```bash
 /path/to/the/repo/colombia/data/banco_republica/CPI/inflacion_20.csv
 ```
+Then compress it; this replaces the `.csv` with the `.csv.gz` the app reads (`-n` keeps the output identical on re-runs, `-f` overwrites the previous `.csv.gz`):
+```bash
+gzip -nf /path/to/the/repo/colombia/data/banco_republica/CPI/inflacion_20.csv
+```
 
 **goal**:  Open the excel file, then delete the second row and replace "Meta de inflación(Dato fin de año)" with "Inflación". Afterwards, go to the bottom of the file and delete the extra row generated automatically by Banco de la República. Finally, select all the values from the secon column, press "Ctrl + h" and replace "," with ".".
 
 Now store it as a csv at
 ```bash
 /path/to/the/repo/colombia/data/banco_republica/CPI/goal.csv
+```
+Then compress it; this replaces the `.csv` with the `.csv.gz` the app reads (`-n` keeps the output identical on re-runs, `-f` overwrites the previous `.csv.gz`):
+```bash
+gzip -nf /path/to/the/repo/colombia/data/banco_republica/CPI/goal.csv
 ```

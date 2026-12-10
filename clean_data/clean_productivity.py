@@ -2,6 +2,7 @@ import os
 import re
 import openpyxl
 import pandas as pd
+GZIP = {"method": "gzip", "mtime": 0}  # mtime=0: re-runs write identical bytes, so git sees no spurious changes
 
 src_dir = "../data/original/dane/productivity"
 out_dir = "../data/dane/productivity"
@@ -81,22 +82,22 @@ def main():
     outputs = {}
 
     valor_agregado_dir = os.path.join(out_dir, "valor_agregado")
-    outputs[(valor_agregado_dir, "productividad_total_factores.csv")] = \
+    outputs[(valor_agregado_dir, "productividad_total_factores.csv.gz")] = \
         valor_agregado_total_factores(wb)
 
     nacional_dir = os.path.join(out_dir, "produccion", "nacional")
-    outputs[(nacional_dir, "nacional.csv")] = nacional_cuadro3(wb)
+    outputs[(nacional_dir, "nacional.csv.gz")] = nacional_cuadro3(wb)
 
     actividad_dir = os.path.join(out_dir, "produccion", "actividad_economica")
-    outputs[(actividad_dir, "actividad_economica.csv")] = actividad_economica_families(wb)
+    outputs[(actividad_dir, "actividad_economica.csv.gz")] = actividad_economica_families(wb)
 
     laboral_dir = os.path.join(out_dir, "laboral")
-    outputs[(laboral_dir, "por_hora_trabajada.csv")] = laboral_cuadro(
+    outputs[(laboral_dir, "por_hora_trabajada.csv.gz")] = laboral_cuadro(
         wb_laboral["Cuadro 1"], range(2, 6),
         ["productividad laboral por hora trabajada (%)",
          "productividad total de los factores (pp)", "composición laboral (pp)",
          "contribución del capital por hora trabajada (pp)"])
-    outputs[(laboral_dir, "por_persona_empleada.csv")] = laboral_cuadro(
+    outputs[(laboral_dir, "por_persona_empleada.csv.gz")] = laboral_cuadro(
         wb_laboral["Cuadro 2"], range(2, 7),
         ["productividad laboral por persona empleada (%)",
          "productividad total de los factores (pp)",
@@ -109,7 +110,7 @@ def main():
 
     for (folder, name), df in outputs.items():
         path = os.path.join(folder, name)
-        df.to_csv(path, index=False)
+        df.to_csv(path, index=False, compression=GZIP)
         print(f"{os.path.join(os.path.basename(folder), name)}: {len(df)} rows")
 
     print(f"\nSaved {len(outputs)} CSVs to {out_dir}")

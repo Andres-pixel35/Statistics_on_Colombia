@@ -1,5 +1,6 @@
 import os
 import pandas as pd
+GZIP = {"method": "gzip", "mtime": 0}  # mtime=0: re-runs write identical bytes, so git sees no spurious changes
 
 src_path = "../data/original/hacienda/debt/total.xls"
 out_dir = "../data/hacienda/debt"
@@ -67,42 +68,42 @@ def read_perfil(xl, sheet):
 README = {
     "saldos": """# Saldos
 
-`saldos.csv` — monthly debt balance, **COP millones** (Colombian pesos, millions). Columns:
+`saldos.csv.gz` — monthly debt balance, **COP millones** (Colombian pesos, millions). Columns:
 `Deuda interna`, `Deuda externa`, `Deuda total`. Not a percentage.
 """,
     "fuente": """# Fuente
 
 All values are **percentages (0-100)**, breakdown by debt instrument (e.g. TES, Bonos Fogafin).
 
-- `fuente_interna.csv` — % of **internal** debt.
-- `fuente_externa.csv` — % of **external** debt.
-- `fuente_total.csv` — % of **total** debt.
+- `fuente_interna.csv.gz` — % of **internal** debt.
+- `fuente_externa.csv.gz` — % of **external** debt.
+- `fuente_total.csv.gz` — % of **total** debt.
 """,
     "tasa": """# Tasa
 
 All values are **percentages (0-100)**, breakdown by interest rate type (fixed vs. variable, and rate index for interna).
 
-- `tasa_interna.csv` — % of **internal** debt.
-- `tasa_externa.csv` — % of **external** debt.
-- `tasa_total.csv` — % of **total** debt.
+- `tasa_interna.csv.gz` — % of **internal** debt.
+- `tasa_externa.csv.gz` — % of **external** debt.
+- `tasa_total.csv.gz` — % of **total** debt.
 """,
     "moneda": """# Moneda
 
 All values are **percentages (0-100)**, breakdown by currency.
 
-- `moneda_interna.csv` — % of **internal** debt.
-- `moneda_externa.csv` — % of **external** debt.
-- `moneda_total.csv` — % of **total** debt.
+- `moneda_interna.csv.gz` — % of **internal** debt.
+- `moneda_externa.csv.gz` — % of **external** debt.
+- `moneda_total.csv.gz` — % of **total** debt.
 """,
     "perfil": """# Perfil
 
-`perfil_total.csv` — projected debt service schedule (maturity profile), **COP millones**.
+`perfil_total.csv.gz` — projected debt service schedule (maturity profile), **COP millones**.
 Each `Fecha corte` (report date) has 3 rows (`Período de servicio`: Amortizaciones/Intereses/Total)
 and one column per maturity year (2001-2062) showing the amount due that year. Not a percentage.
 """,
     "indicadores": """# Indicadores
 
-`indicadores.csv` — debt portfolio indicators, mixed units, each split by
+`indicadores.csv.gz` — debt portfolio indicators, mixed units, each split by
 **Deuda interna / Deuda externa / Deuda total**:
 
 - `Duración - *`, `Vida media - *` — **years**. Not a percentage, not COP millones.
@@ -116,18 +117,18 @@ def main():
     xl = pd.ExcelFile(src_path)
 
     outputs = {
-        ("saldos", "saldos.csv"): read_flat(xl, "Saldos", ncols=4),
-        ("fuente", "fuente_interna.csv"): read_flat(xl, "Fuente - interna", pct=True),
-        ("fuente", "fuente_externa.csv"): read_flat(xl, "Fuente - externa", pct=True),
-        ("fuente", "fuente_total.csv"): read_flat(xl, "Fuente - total", pct=True),
-        ("tasa", "tasa_interna.csv"): read_flat(xl, "Tasa - interna", pct=True),
-        ("tasa", "tasa_externa.csv"): read_flat(xl, "Tasa - externa", pct=True),
-        ("tasa", "tasa_total.csv"): read_flat(xl, "Tasa - total", pct=True),
-        ("moneda", "moneda_interna.csv"): read_flat(xl, "Moneda - interna", pct=True),
-        ("moneda", "moneda_externa.csv"): read_flat(xl, "Moneda - externa", pct=True),
-        ("moneda", "moneda_total.csv"): read_flat(xl, "Moneda - total", pct=True),
-        ("perfil", "perfil_total.csv"): read_perfil(xl, "Perfil - total"),
-        ("indicadores", "indicadores.csv"): read_indicadores(xl, "Indicadores"),
+        ("saldos", "saldos.csv.gz"): read_flat(xl, "Saldos", ncols=4),
+        ("fuente", "fuente_interna.csv.gz"): read_flat(xl, "Fuente - interna", pct=True),
+        ("fuente", "fuente_externa.csv.gz"): read_flat(xl, "Fuente - externa", pct=True),
+        ("fuente", "fuente_total.csv.gz"): read_flat(xl, "Fuente - total", pct=True),
+        ("tasa", "tasa_interna.csv.gz"): read_flat(xl, "Tasa - interna", pct=True),
+        ("tasa", "tasa_externa.csv.gz"): read_flat(xl, "Tasa - externa", pct=True),
+        ("tasa", "tasa_total.csv.gz"): read_flat(xl, "Tasa - total", pct=True),
+        ("moneda", "moneda_interna.csv.gz"): read_flat(xl, "Moneda - interna", pct=True),
+        ("moneda", "moneda_externa.csv.gz"): read_flat(xl, "Moneda - externa", pct=True),
+        ("moneda", "moneda_total.csv.gz"): read_flat(xl, "Moneda - total", pct=True),
+        ("perfil", "perfil_total.csv.gz"): read_perfil(xl, "Perfil - total"),
+        ("indicadores", "indicadores.csv.gz"): read_indicadores(xl, "Indicadores"),
     }
 
     for folder in {folder for folder, _ in outputs}:
@@ -137,7 +138,7 @@ def main():
 
     for (folder, name), df in outputs.items():
         path = os.path.join(out_dir, folder, name)
-        df.to_csv(path, index=False)
+        df.to_csv(path, index=False, compression=GZIP)
         print(f"{os.path.join(folder, name)}: {len(df)} rows")
 
     print(f"\nSaved {len(outputs)} CSVs to {out_dir}")

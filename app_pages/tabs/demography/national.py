@@ -13,7 +13,7 @@ from generalities.demography_generalities.population import GENDER_AGG, AGE_SING
 from app_pages.tabs.demography._shared import _render_pyramid
 from generalities.i18n import t
 
-NET_MIGRATION_PATH = BASE_DIR / "data/world_bank/net_migration.csv"
+NET_MIGRATION_PATH = BASE_DIR / "data/world_bank/net_migration.csv.gz"
 
 
 def render_national(pop_df: pd.DataFrame) -> None:

@@ -1,11 +1,11 @@
 from generalities.function import BASE_DIR
 
 BIRTHS_PATHS = {
-    "total":      BASE_DIR / "data/dane/borns/births_total.csv",
-    "age":        BASE_DIR / "data/dane/borns/births_by_mother_age.csv",
-    "education":  BASE_DIR / "data/dane/borns/births_by_education.csv",
-    "department": BASE_DIR / "data/dane/borns/births_by_department.csv",
-    "municipality": BASE_DIR / "data/dane/borns/births_by_municipality.csv",
+    "total":      BASE_DIR / "data/dane/borns/births_total.csv.gz",
+    "age":        BASE_DIR / "data/dane/borns/births_by_mother_age.csv.gz",
+    "education":  BASE_DIR / "data/dane/borns/births_by_education.csv.gz",
+    "department": BASE_DIR / "data/dane/borns/births_by_department.csv.gz",
+    "municipality": BASE_DIR / "data/dane/borns/births_by_municipality.csv.gz",
 }
 
 DEPT_GEOJSON_PATH = BASE_DIR / "data/dane/geo/colombia_departments.geojson"

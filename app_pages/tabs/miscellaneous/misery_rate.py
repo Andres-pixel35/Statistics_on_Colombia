@@ -9,7 +9,7 @@ from generalities.function import (to_datatime, highlight_selectbox, get_valid_p
                                    president_multiselect, reshape_by_presidents, BASE_DIR)
 
 UNIT = "pts"
-DESEST_UNEMPLOYMENT_PATH = str(BASE_DIR / "data/dane/job_market/desestacionalizado/total.csv")
+DESEST_UNEMPLOYMENT_PATH = str(BASE_DIR / "data/dane/job_market/desestacionalizado/total.csv.gz")
 
 
 def render_misery_rate(cpi_df: pd.DataFrame, lending_df: pd.DataFrame, gdp_growth_by_year: pd.Series) -> None:

@@ -43,6 +43,10 @@
 ```bash
 /path/to/the/repo/colombia/data/banco_republica/unemployment/unemployment.csv
 ```
+Then compress it; this replaces the `.csv` with the `.csv.gz` the app reads (`-n` keeps the output identical on re-runs, `-f` overwrites the previous `.csv.gz`):
+```bash
+gzip -nf /path/to/the/repo/colombia/data/banco_republica/unemployment/unemployment.csv
+```
 
 **departamentos.xls  infantil.xlsx  informalidad.xlsx  mercado_laboral.xlsx  regiones.xls  desestacionalizado.xlsx**:
 Cleaned output mapping (download name → cleaned dir → app tab):
@@ -51,7 +55,7 @@ Cleaned output mapping (download name → cleaned dir → app tab):
 - regiones → `data/dane/job_market/regiones/` → **Regions** tab
 - informalidad → `data/dane/job_market/informalidad/` → **Employment Formality** tab
 - infantil → `data/dane/job_market/infantil/` → **Child Labor** tab
-- desestacionalizado → `data/dane/job_market/desestacionalizado/` (`total.csv`, "Total nacional" sheet: monthly seasonally-adjusted TGP/TO/TD + Población ocupada/desocupada/fuera de la fuerza de trabajo) — data/cleaning only, no UI tab yet
+- desestacionalizado → `data/dane/job_market/desestacionalizado/` (`total.csv.gz`, "Total nacional" sheet: monthly seasonally-adjusted TGP/TO/TD + Población ocupada/desocupada/fuera de la fuerza de trabajo) — data/cleaning only, no UI tab yet
 ```bash
 # run from repo root (module, not a plain script path)
 python -m clean_data.clean_job_market

@@ -24,7 +24,7 @@ def render_productivity(prod_df: pd.DataFrame) -> None:
     terms = pr.PRODUCTIVITY_TERMS[stem]
 
     df = prod_df if stem == pr.DEFAULT_STEM else load_csv(
-        f"{PRODUCTIVITY_BASE_DIR}{pr.PRODUCTIVITY_BASE[stem]}/{stem}.csv")
+        f"{PRODUCTIVITY_BASE_DIR}{pr.PRODUCTIVITY_BASE[stem]}/{stem}.csv.gz")
     if stem == pr.ACTIVITY_STEM:
         df[pr.ACTIVITY_COL] = df[pr.ACTIVITY_COL].str.strip()
     years = sorted(df["año"].unique())
