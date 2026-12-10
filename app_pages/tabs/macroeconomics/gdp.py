@@ -9,11 +9,11 @@ from generalities.macro_generalities.gdp_income import income_summarize_terms as
 from generalities.dictionaries import presidents
 from generalities.function import get_valid_presidents, find_key_by_value, show_all_years, president_multiselect, reshape_by_presidents, load_csv, BASE_DIR
 
-REAL_ANNUAL_PATH    = BASE_DIR / "data/banco_republica/GDP/real_annual.csv"
-NOMINAL_ANNUAL_PATH = BASE_DIR / "data/banco_republica/GDP/nominal_annual.csv"
-POPULATION_PATH     = BASE_DIR / "data/dane/population/nacional.csv"
-PRODUCTION_PATH     = BASE_DIR / "data/dane/GDP/production/summarize.csv"
-INCOME_PATH         = BASE_DIR / "data/dane/GDP/income/summarize.csv"
+REAL_ANNUAL_PATH    = BASE_DIR / "data/banco_republica/GDP/real_annual.csv.gz"
+NOMINAL_ANNUAL_PATH = BASE_DIR / "data/banco_republica/GDP/nominal_annual.csv.gz"
+POPULATION_PATH     = BASE_DIR / "data/dane/population/nacional.csv.gz"
+PRODUCTION_PATH     = BASE_DIR / "data/dane/GDP/production/summarize.csv.gz"
+INCOME_PATH         = BASE_DIR / "data/dane/GDP/income/summarize.csv.gz"
 SPEND_BASE_PATH     = str(BASE_DIR / "data/dane/GDP/spend") + "/"
 
 def render_gdp(gdp_df: pd.DataFrame) -> None:
@@ -39,7 +39,7 @@ def render_gdp(gdp_df: pd.DataFrame) -> None:
             selected_terms = gsp.spend_terms_map.get(filename)
 
             if category != "Summarize":
-                path = f"{SPEND_BASE_PATH}{filename}.csv"
+                path = f"{SPEND_BASE_PATH}{filename}.csv.gz"
                 gdp_local = load_csv(path, dtype=str).copy()
                 variable = 0
                 banco_path = None
@@ -93,7 +93,7 @@ def render_gdp(gdp_df: pd.DataFrame) -> None:
             chart_type = st.selectbox(t("Chart:"), ["Line", "Bar", "Table"], format_func=t)
 
         if source == "Spend":
-            level_df = gdp_df if filename == "summarize" else load_csv(f"{SPEND_BASE_PATH}{filename}.csv", dtype=str)
+            level_df = gdp_df if filename == "summarize" else load_csv(f"{SPEND_BASE_PATH}{filename}.csv.gz", dtype=str)
         elif source == "Production":
             level_df = load_csv(PRODUCTION_PATH, dtype=str)
         else:

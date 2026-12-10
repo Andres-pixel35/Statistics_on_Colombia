@@ -8,7 +8,7 @@ from generalities.function import get_valid_presidents, find_key_by_value, presi
 from generalities.demography_generalities.migration import COUNTRY_EN, METRIC_LABEL, COL_MAP
 from generalities.i18n import t
 
-MIGRATION_PATH = BASE_DIR / "data/datos_abiertos/migration.csv"
+MIGRATION_PATH = BASE_DIR / "data/datos_abiertos/migration.csv.gz"
 
 
 def render_migration() -> None:

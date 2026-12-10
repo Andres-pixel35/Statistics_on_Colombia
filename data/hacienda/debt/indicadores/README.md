@@ -1,6 +1,6 @@
 # Indicadores
 
-`indicadores.csv` — debt portfolio indicators, mixed units, each split by
+`indicadores.csv.gz` — debt portfolio indicators, mixed units, each split by
 **Deuda interna / Deuda externa / Deuda total**:
 
 - `Duración - *`, `Vida media - *` — **years**. Not a percentage, not COP millones.

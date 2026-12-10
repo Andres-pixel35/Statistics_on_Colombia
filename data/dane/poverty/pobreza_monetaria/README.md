@@ -1,4 +1,4 @@
 # Pobreza Monetaria
 
-`incidencia.csv` — incidence of monetary poverty, **% of population**, by domain (year rows).
-`personas.csv` — people in monetary poverty, **thousands**, by domain (year rows).
+`incidencia.csv.gz` — incidence of monetary poverty, **% of population**, by domain (year rows).
+`personas.csv.gz` — people in monetary poverty, **thousands**, by domain (year rows).

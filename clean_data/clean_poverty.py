@@ -1,6 +1,7 @@
 import os
 import openpyxl
 import pandas as pd
+GZIP = {"method": "gzip", "mtime": 0}  # mtime=0: re-runs write identical bytes, so git sees no spurious changes
 
 src = "../data/original/dane/poverty/poverty.xlsx"
 out_dir = "../data/dane/poverty"
@@ -79,36 +80,36 @@ def read_sexo_block(ws, header_row):
 README = {
     "pobreza_monetaria": """# Pobreza Monetaria
 
-`incidencia.csv` — incidence of monetary poverty, **% of population**, by domain (year rows).
-`personas.csv` — people in monetary poverty, **thousands**, by domain (year rows).
+`incidencia.csv.gz` — incidence of monetary poverty, **% of population**, by domain (year rows).
+`personas.csv.gz` — people in monetary poverty, **thousands**, by domain (year rows).
 """,
     "pobreza_extrema": """# Pobreza Extrema
 
-`incidencia.csv` — incidence of extreme monetary poverty, **% of population**, by domain (year rows).
-`personas.csv` — people in extreme monetary poverty, **thousands**, by domain (year rows).
+`incidencia.csv.gz` — incidence of extreme monetary poverty, **% of population**, by domain (year rows).
+`personas.csv.gz` — people in extreme monetary poverty, **thousands**, by domain (year rows).
 """,
     "gini": """# Gini
 
-`gini.csv` — Gini coefficient (0-1), by domain (year rows).
+`gini.csv.gz` — Gini coefficient (0-1), by domain (year rows).
 """,
     "ingreso_percapita": """# Ingreso per cápita
 
-`ingreso_percapita.csv` — average per-capita household income, **current COP**, by domain (year rows).
+`ingreso_percapita.csv.gz` — average per-capita household income, **current COP**, by domain (year rows).
 """,
     "lineas_pobreza": """# Líneas de pobreza
 
-`linea_pobreza.csv` — monetary poverty line, **current COP per person per month**, by domain (year rows).
-`linea_pobreza_extrema.csv` — extreme poverty line, same units.
+`linea_pobreza.csv.gz` — monetary poverty line, **current COP per person per month**, by domain (year rows).
+`linea_pobreza_extrema.csv.gz` — extreme poverty line, same units.
 """,
     "brecha": """# Brecha de pobreza
 
-`brecha_monetaria.csv` — poverty gap, **%**, by domain (year rows).
-`brecha_extrema.csv` — extreme poverty gap, same units.
+`brecha_monetaria.csv.gz` — poverty gap, **%**, by domain (year rows).
+`brecha_extrema.csv.gz` — extreme poverty gap, same units.
 """,
     "severidad": """# Severidad de pobreza
 
-`severidad_monetaria.csv` — poverty severity index, **%**, by domain (year rows).
-`severidad_extrema.csv` — extreme poverty severity index, same units.
+`severidad_monetaria.csv.gz` — poverty severity index, **%**, by domain (year rows).
+`severidad_extrema.csv.gz` — extreme poverty severity index, same units.
 """,
     "perfil_jefe": """# Perfil del Jefe de Hogar
 
@@ -118,8 +119,8 @@ Nivel Educativo, Situación laboral, Posición Ocupacional, Cotización a pensi�
 domain (Nacional, Cabeceras, Centros poblados y rural disperso, 13 ciudades y A.M.,
 Otras cabeceras).
 
-- `incidencia_pobreza.csv` — monetary poverty.
-- `incidencia_pobreza_extrema.csv` — extreme monetary poverty.
+- `incidencia_pobreza.csv.gz` — monetary poverty.
+- `incidencia_pobreza_extrema.csv.gz` — extreme monetary poverty.
 """,
     "perfil_hogar": """# Perfil del Hogar
 
@@ -127,16 +128,16 @@ Poverty incidence (**%**) broken down by household characteristics (Número de n
 menores de 12 años, Número de ocupados en el hogar, Tamaño del hogar), plus a `Total`
 row per year. Same column layout as `perfil_jefe/`.
 
-- `incidencia_pobreza.csv` — monetary poverty.
-- `incidencia_pobreza_extrema.csv` — extreme monetary poverty.
+- `incidencia_pobreza.csv.gz` — monetary poverty.
+- `incidencia_pobreza_extrema.csv.gz` — extreme monetary poverty.
 """,
     "sexo": """# Pobreza según sexo
 
 Poverty incidence (**%**) by sex of the person, by domain (incl. the 23 capital cities
 and 7 metropolitan areas). Columns: `Fecha` (year), `Sexo`, then one column per domain.
 
-- `incidencia_pobreza.csv` — monetary poverty.
-- `incidencia_pobreza_extrema.csv` — extreme monetary poverty.
+- `incidencia_pobreza.csv.gz` — monetary poverty.
+- `incidencia_pobreza_extrema.csv.gz` — extreme monetary poverty.
 """,
 }
 
@@ -145,36 +146,36 @@ def main():
     wb = openpyxl.load_workbook(src, data_only=True)
 
     outputs = {
-        ("pobreza_monetaria", "incidencia.csv"): read_domain_block(wb["Pobreza Monetaria Act.Met."], 11),
-        ("pobreza_monetaria", "personas.csv"): read_domain_block(wb["Pobreza Monetaria Act.Met."], 59),
-        ("pobreza_extrema", "incidencia.csv"): read_domain_block(wb["Pobreza Extrema Act.Met."], 14),
-        ("pobreza_extrema", "personas.csv"): read_domain_block(wb["Pobreza Extrema Act.Met."], 62),
-        ("gini", "gini.csv"): read_domain_block(wb["Gini"], 11),
-        ("ingreso_percapita", "ingreso_percapita.csv"): read_domain_block(wb["Ingpc Act.Met."], 11),
-        ("lineas_pobreza", "linea_pobreza.csv"): read_domain_block(wb["LP_LI Act.Met."], 11),
-        ("lineas_pobreza", "linea_pobreza_extrema.csv"): read_domain_block(wb["LP_LI Act.Met."], 50),
-        ("brecha", "brecha_monetaria.csv"): read_domain_block(wb["Brecha Act.Met."], 11),
-        ("brecha", "brecha_extrema.csv"): read_domain_block(wb["Brecha Act.Met."], 58),
-        ("severidad", "severidad_monetaria.csv"): read_domain_block(wb["Severidad Act.Met."], 12),
-        ("severidad", "severidad_extrema.csv"): read_domain_block(wb["Severidad Act.Met."], 59),
-        ("perfil_jefe", "incidencia_pobreza.csv"): pd.concat([
+        ("pobreza_monetaria", "incidencia.csv.gz"): read_domain_block(wb["Pobreza Monetaria Act.Met."], 11),
+        ("pobreza_monetaria", "personas.csv.gz"): read_domain_block(wb["Pobreza Monetaria Act.Met."], 59),
+        ("pobreza_extrema", "incidencia.csv.gz"): read_domain_block(wb["Pobreza Extrema Act.Met."], 14),
+        ("pobreza_extrema", "personas.csv.gz"): read_domain_block(wb["Pobreza Extrema Act.Met."], 62),
+        ("gini", "gini.csv.gz"): read_domain_block(wb["Gini"], 11),
+        ("ingreso_percapita", "ingreso_percapita.csv.gz"): read_domain_block(wb["Ingpc Act.Met."], 11),
+        ("lineas_pobreza", "linea_pobreza.csv.gz"): read_domain_block(wb["LP_LI Act.Met."], 11),
+        ("lineas_pobreza", "linea_pobreza_extrema.csv.gz"): read_domain_block(wb["LP_LI Act.Met."], 50),
+        ("brecha", "brecha_monetaria.csv.gz"): read_domain_block(wb["Brecha Act.Met."], 11),
+        ("brecha", "brecha_extrema.csv.gz"): read_domain_block(wb["Brecha Act.Met."], 58),
+        ("severidad", "severidad_monetaria.csv.gz"): read_domain_block(wb["Severidad Act.Met."], 12),
+        ("severidad", "severidad_extrema.csv.gz"): read_domain_block(wb["Severidad Act.Met."], 59),
+        ("perfil_jefe", "incidencia_pobreza.csv.gz"): pd.concat([
             read_category_block(wb["IP_Perfil Jefe Act.Met."], 11, 2025),
             read_category_block(wb["IP_Perfil Jefe Act.Met."], 41, 2024),
         ], ignore_index=True),
-        ("perfil_jefe", "incidencia_pobreza_extrema.csv"): pd.concat([
+        ("perfil_jefe", "incidencia_pobreza_extrema.csv.gz"): pd.concat([
             read_category_block(wb["IPE_Perfil Jefe Act.Met."], 11, 2025),
             read_category_block(wb["IPE_Perfil Jefe Act.Met."], 41, 2024),
         ], ignore_index=True),
-        ("perfil_hogar", "incidencia_pobreza.csv"): pd.concat([
+        ("perfil_hogar", "incidencia_pobreza.csv.gz"): pd.concat([
             read_category_block(wb["IP_Perfil_Hogar Act.Met."], 11, 2025),
             read_category_block(wb["IP_Perfil_Hogar Act.Met."], 33, 2024),
         ], ignore_index=True),
-        ("perfil_hogar", "incidencia_pobreza_extrema.csv"): pd.concat([
+        ("perfil_hogar", "incidencia_pobreza_extrema.csv.gz"): pd.concat([
             read_category_block(wb["IPE_Perfil_Hogar Act.Met."], 11, 2025),
             read_category_block(wb["IPE_Perfil_Hogar Act.Met."], 33, 2024),
         ], ignore_index=True),
-        ("sexo", "incidencia_pobreza.csv"): read_sexo_block(wb["IP_Sexo Act.Met."], 11),
-        ("sexo", "incidencia_pobreza_extrema.csv"): read_sexo_block(wb["IPE_Sexo Act.Met."], 11),
+        ("sexo", "incidencia_pobreza.csv.gz"): read_sexo_block(wb["IP_Sexo Act.Met."], 11),
+        ("sexo", "incidencia_pobreza_extrema.csv.gz"): read_sexo_block(wb["IPE_Sexo Act.Met."], 11),
     }
 
     for folder in {folder for folder, _ in outputs}:
@@ -186,7 +187,7 @@ def main():
     for (folder, name), df in outputs.items():
         index = folder not in ("perfil_jefe", "perfil_hogar", "sexo")
         path = os.path.join(out_dir, folder, name)
-        df.to_csv(path, index=index)
+        df.to_csv(path, index=index, compression=GZIP)
         print(f"{os.path.join(folder, name)}: {len(df)} rows")
 
     print(f"\nSaved {len(outputs)} CSVs to {out_dir}")

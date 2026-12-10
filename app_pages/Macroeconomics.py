@@ -4,12 +4,12 @@ from generalities.function import load_csv, BASE_DIR
 from generalities.i18n import t
 
 
-path_gdp = BASE_DIR / "data/dane/GDP/spend/summarize.csv"
-path_cpi = BASE_DIR / "data/banco_republica/CPI/city/Total_Nacional.csv"
-path_unemp = BASE_DIR / "data/banco_republica/unemployment/unemployment.csv"
-path_prod = BASE_DIR / "data/dane/productivity/laboral/por_persona_empleada.csv"
-path_debt = BASE_DIR / "data/hacienda/debt/saldos/saldos.csv"
-path_ise = BASE_DIR / "data/dane/ISE/original/tasas_anuales.csv"
+path_gdp = BASE_DIR / "data/dane/GDP/spend/summarize.csv.gz"
+path_cpi = BASE_DIR / "data/banco_republica/CPI/city/Total_Nacional.csv.gz"
+path_unemp = BASE_DIR / "data/banco_republica/unemployment/unemployment.csv.gz"
+path_prod = BASE_DIR / "data/dane/productivity/laboral/por_persona_empleada.csv.gz"
+path_debt = BASE_DIR / "data/hacienda/debt/saldos/saldos.csv.gz"
+path_ise = BASE_DIR / "data/dane/ISE/original/tasas_anuales.csv.gz"
 
 gdp_df = load_csv(path_gdp, dtype=str)
 cpi_df = load_csv(path_cpi)

@@ -7,8 +7,8 @@ from generalities.function import find_key_by_value, to_datatime, reshape_by_pre
 import generalities.macro_generalities.inflation as gi
 from generalities.i18n import t
 
-CPI_15_PATH = BASE_DIR / "data/banco_republica/CPI/inflacion_15.csv"
-CPI_20_PATH = BASE_DIR / "data/banco_republica/CPI/inflacion_20.csv"
+CPI_15_PATH = BASE_DIR / "data/banco_republica/CPI/inflacion_15.csv.gz"
+CPI_20_PATH = BASE_DIR / "data/banco_republica/CPI/inflacion_20.csv.gz"
 CITY_BASE   = str(BASE_DIR / "data/banco_republica/CPI/city") + "/"
 CAT_BASE    = str(BASE_DIR / "data/banco_republica/CPI/spend_category") + "/"
 
@@ -84,7 +84,7 @@ def render_cpi(cpi_df: pd.DataFrame) -> None:
                         selected_items = [cfg["default"]]
 
                 sidebar_df = pd.concat([
-                    to_datatime(load_csv(f"{cfg['base_path']}{find_key_by_value(cfg['items_dict'], name)}.csv"), False)
+                    to_datatime(load_csv(f"{cfg['base_path']}{find_key_by_value(cfg['items_dict'], name)}.csv.gz"), False)
                     for name in selected_items
                 ])
             else:
@@ -92,7 +92,7 @@ def render_cpi(cpi_df: pd.DataFrame) -> None:
                     selected_item = st.selectbox(t(cfg["label"] + ":"), display, index=display.index(cfg["default"]), format_func=t)
 
                 key = find_key_by_value(cfg["items_dict"], selected_item)
-                data_df = to_datatime(load_csv(f"{cfg['base_path']}{key}.csv"), False)
+                data_df = to_datatime(load_csv(f"{cfg['base_path']}{key}.csv.gz"), False)
                 sidebar_df = data_df
         else:
             data_df = cpi_local

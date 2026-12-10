@@ -1,6 +1,7 @@
 import os
 import openpyxl
 import pandas as pd
+GZIP = {"method": "gzip", "mtime": 0}  # mtime=0: re-runs write identical bytes, so git sees no spurious changes
 
 src = "../data/original/dane/ISE/ise.xlsx"
 out_dir = "../data/dane/ISE"
@@ -46,9 +47,9 @@ README = {
 
 Source: DANE, Indicador de Seguimiento a la Economia (ISE), 9-actividades breakdown.
 
-- `indice.csv`: index points, base year 2015 = 100.
-- `tasas_anuales.csv`: year-over-year growth rate (%).
-- `tasas_ano_corrido.csv`: cumulative year-to-date growth rate (%).
+- `indice.csv.gz`: index points, base year 2015 = 100.
+- `tasas_anuales.csv.gz`: year-over-year growth rate (%).
+- `tasas_ano_corrido.csv.gz`: cumulative year-to-date growth rate (%).
 
 Columns: `Fecha` (year), `Concepto` (Actividades primarias/secundarias/terciarias, or the
 overall ISE total), `Rama` (specific activity, or same as Concepto for group/grand totals),
@@ -58,9 +59,9 @@ overall ISE total), `Rama` (specific activity, or same as Concepto for group/gra
 
 Source: DANE, Indicador de Seguimiento a la Economia (ISE), 9-actividades breakdown.
 
-- `indice.csv`: index points, base year 2015 = 100.
-- `tasas_mensuales.csv`: month-over-month growth rate (%).
-- `tasas_ano_corrido.csv`: cumulative year-to-date growth rate (%).
+- `indice.csv.gz`: index points, base year 2015 = 100.
+- `tasas_mensuales.csv.gz`: month-over-month growth rate (%).
+- `tasas_ano_corrido.csv.gz`: cumulative year-to-date growth rate (%).
 
 Columns: `Fecha` (year), `Concepto` (Actividades primarias/secundarias/terciarias, or the
 overall ISE total), `Rama` (specific activity, or same as Concepto for group/grand totals),
@@ -77,12 +78,12 @@ def main():
 
     ws1, ws2 = wb["Cuadro 1"], wb["Cuadro 2"]
     outputs = {
-        (original_dir, "indice.csv"): read_table(ws1, 13),
-        (original_dir, "tasas_anuales.csv"): read_table(ws1, 44),
-        (original_dir, "tasas_ano_corrido.csv"): read_table(ws1, 75),
-        (ajustado_dir, "indice.csv"): read_table(ws2, 13),
-        (ajustado_dir, "tasas_mensuales.csv"): read_table(ws2, 44),
-        (ajustado_dir, "tasas_ano_corrido.csv"): read_table(ws2, 75),
+        (original_dir, "indice.csv.gz"): read_table(ws1, 13),
+        (original_dir, "tasas_anuales.csv.gz"): read_table(ws1, 44),
+        (original_dir, "tasas_ano_corrido.csv.gz"): read_table(ws1, 75),
+        (ajustado_dir, "indice.csv.gz"): read_table(ws2, 13),
+        (ajustado_dir, "tasas_mensuales.csv.gz"): read_table(ws2, 44),
+        (ajustado_dir, "tasas_ano_corrido.csv.gz"): read_table(ws2, 75),
     }
 
     for folder in {original_dir, ajustado_dir}:
@@ -95,7 +96,7 @@ def main():
 
     for (folder, name), df in outputs.items():
         path = os.path.join(folder, name)
-        df.to_csv(path, index=False)
+        df.to_csv(path, index=False, compression=GZIP)
         print(f"{os.path.join(os.path.basename(folder), name)}: {len(df)} rows")
 
     print(f"\nSaved {len(outputs)} CSVs to {out_dir}")

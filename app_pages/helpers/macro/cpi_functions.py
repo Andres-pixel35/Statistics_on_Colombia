@@ -5,7 +5,7 @@ from generalities.function import get_valid_presidents, find_key_by_value, show_
 from generalities.macro_generalities.inflation import perspective_names
 from generalities.i18n import t
 
-GOAL_PATH = BASE_DIR / "data/banco_republica/CPI/goal.csv"
+GOAL_PATH = BASE_DIR / "data/banco_republica/CPI/goal.csv.gz"
 
 
 def build_yearly_table(df: pd.DataFrame, selected_year: list, column: str, method: str, subtitle: str = None) -> tuple:
@@ -129,7 +129,7 @@ def build_comparison_series(
     series_list = []
     for name in items:
         key = find_key_by_value(items_dict, name)
-        df = to_datatime(load_csv(f"{base_path}{key}.csv"), False)
+        df = to_datatime(load_csv(f"{base_path}{key}.csv.gz"), False)
         s = df[perspective_column]
         if by_year:
             s = s[s.index.month == fixed_value].dropna()

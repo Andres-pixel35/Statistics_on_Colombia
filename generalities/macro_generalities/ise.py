@@ -4,12 +4,12 @@ DATASETS = {
     "Original": {
         "base": "data/dane/ISE/original",
         "growth_label": "Annual Growth",
-        "growth_file": "tasas_anuales.csv",
+        "growth_file": "tasas_anuales.csv.gz",
     },
     "Seasonally Adjusted": {
         "base": "data/dane/ISE/ajustado_estacional",
         "growth_label": "Monthly Growth",
-        "growth_file": "tasas_mensuales.csv",
+        "growth_file": "tasas_mensuales.csv.gz",
     },
 }
 
@@ -19,8 +19,8 @@ def ise_paths(dataset: str) -> dict:
     base = BASE_DIR / cfg["base"]
     return {
         cfg["growth_label"]: base / cfg["growth_file"],
-        "Year to Date Growth": base / "tasas_ano_corrido.csv",
-        "Index": base / "indice.csv",
+        "Year to Date Growth": base / "tasas_ano_corrido.csv.gz",
+        "Index": base / "indice.csv.gz",
     }
 
 

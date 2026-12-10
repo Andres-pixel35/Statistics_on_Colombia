@@ -1,4 +1,5 @@
 import pandas as pd
+GZIP = {"method": "gzip", "mtime": 0}  # mtime=0: re-runs write identical bytes, so git sees no spurious changes
 
 def xlsx_to_csv_by_city(filepath):
     raw = pd.read_excel(filepath, header=None)
@@ -20,10 +21,10 @@ def xlsx_to_csv_by_city(filepath):
         city_df = df[city].copy()
     
         city_df.insert(0, "Fecha", date_col.values)
-        filename = f"{str(city).strip().replace(' ', '_')}.csv"
+        filename = f"{str(city).strip().replace(' ', '_')}.csv.gz"
         
         city_df = city_df.iloc[1:]
-        city_df.to_csv(f"../data/banco_republica/CPI/spend_category/{filename}", index=False)
+        city_df.to_csv(f"../data/banco_republica/CPI/spend_category/{filename}", index=False, compression=GZIP)
         print(f"Saved: {filename}")
 
 xlsx_to_csv_by_city("../data/original/banco_republica/CPI/2_IPC_2018_por_division_de_gasto_iqy.xlsx")

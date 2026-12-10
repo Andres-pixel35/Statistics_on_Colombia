@@ -5,7 +5,7 @@ from generalities.dictionaries import presidents
 from generalities.i18n import t
 from generalities.function import get_valid_presidents, president_multiselect, reshape_by_presidents, load_csv, BASE_DIR, highlight_selectbox, PREV_YEAR, show_all_years
 
-POPULATION_PATH = BASE_DIR / "data/dane/population/nacional.csv"
+POPULATION_PATH = BASE_DIR / "data/dane/population/nacional.csv.gz"
 
 
 def clean_gdp(df: pd.DataFrame, rows):

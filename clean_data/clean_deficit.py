@@ -1,6 +1,7 @@
 import os
 import pandas as pd
 import openpyxl
+GZIP = {"method": "gzip", "mtime": 0}  # mtime=0: re-runs write identical bytes, so git sees no spurious changes
 
 ANUAL_PATH = "../data/original/hacienda/deficit/balance_anual.xlsx"
 MENSUAL_PATH = "../data/original/hacienda/deficit/balance_mensual.xlsx"
@@ -93,11 +94,11 @@ def _anual_readme(preliminary_years):
     years = ", ".join(str(y) for y in preliminary_years)
     return f"""# Anual
 
-- `balance_cop.csv` — annual fiscal balance (Gobierno Nacional Central), **miles de millones
-  (COP)** — same unit as `data/banco_republica/GDP/nominal_annual.csv`'s `PIB`.
-- `balance_pib.csv` — same rows, **% of GDP** (DANE GDP denominator), already in
+- `balance_cop.csv.gz` — annual fiscal balance (Gobierno Nacional Central), **miles de millones
+  (COP)** — same unit as `data/banco_republica/GDP/nominal_annual.csv.gz`'s `PIB`.
+- `balance_pib.csv.gz` — same rows, **% of GDP** (DANE GDP denominator), already in
   percentage-point units (not a 0-1 fraction).
-- `preliminary_years.csv` — the year(s) the source marks as not-yet-final (see below).
+- `preliminary_years.csv.gz` — the year(s) the source marks as not-yet-final (see below).
 
 `Grupo` — the row's ancestor `Concepto` chain (e.g. `Renta`'s Grupo is
 `1. INGRESOS TOTALES ... > INGRESOS CORRIENTES DE LA NACION > DIAN`), taken from the
@@ -106,16 +107,16 @@ source workbook's own outline indent levels. Empty for top-level rows
 
 Both cover 1994-2025; **{years} figures are preliminary** per the source's `*Cifras
 preliminares` footnote (the `*` marker was stripped from the column name and recorded in
-`preliminary_years.csv` instead).
+`preliminary_years.csv.gz` instead).
 """
 
 
 README = {
     "mensual": """# Mensual
 
-- `balance_cop.csv` — monthly fiscal balance (Gobierno Nacional Central), **miles de millones
-  (COP)** — same unit as `data/banco_republica/GDP/nominal_annual.csv`'s `PIB`.
-- `balance_pib.csv` — same rows, **% of GDP**, already in percentage-point units
+- `balance_cop.csv.gz` — monthly fiscal balance (Gobierno Nacional Central), **miles de millones
+  (COP)** — same unit as `data/banco_republica/GDP/nominal_annual.csv.gz`'s `PIB`.
+- `balance_pib.csv.gz` — same rows, **% of GDP**, already in percentage-point units
   (not a 0-1 fraction).
 
 `Grupo` — the row's ancestor `Concepto` chain, taken from the source workbook's own
@@ -123,9 +124,9 @@ outline indent levels. Empty for top-level rows.
 """,
     "trimestral": """# Trimestral
 
-- `balance_cop.csv` — quarterly fiscal balance (Gobierno Nacional Central), **miles de millones
-  (COP)** — same unit as `data/banco_republica/GDP/nominal_annual.csv`'s `PIB`.
-- `balance_pib.csv` — same rows, **% of GDP**, already in percentage-point units
+- `balance_cop.csv.gz` — quarterly fiscal balance (Gobierno Nacional Central), **miles de millones
+  (COP)** — same unit as `data/banco_republica/GDP/nominal_annual.csv.gz`'s `PIB`.
+- `balance_pib.csv.gz` — same rows, **% of GDP**, already in percentage-point units
   (not a 0-1 fraction).
 
 `Grupo` — the row's ancestor `Concepto` chain, taken from the source workbook's own
@@ -139,12 +140,12 @@ def main():
     mensual_xl, mensual_wb = pd.ExcelFile(MENSUAL_PATH), openpyxl.load_workbook(MENSUAL_PATH)
 
     outputs = {
-        ("anual", "balance_cop.csv"): read_balance(anual_xl, anual_wb, "Anual", year_cols=True),
-        ("anual", "balance_pib.csv"): read_balance(anual_xl, anual_wb, "%PIB-DANE anual", year_cols=True),
-        ("mensual", "balance_cop.csv"): read_balance(mensual_xl, mensual_wb, "Mensual ($MM)"),
-        ("mensual", "balance_pib.csv"): read_balance(mensual_xl, mensual_wb, "Mensual (% del PIB)"),
-        ("trimestral", "balance_cop.csv"): read_balance(mensual_xl, mensual_wb, "Trimestral ($MM)"),
-        ("trimestral", "balance_pib.csv"): read_balance(mensual_xl, mensual_wb, "Trimestral (% del PIB)"),
+        ("anual", "balance_cop.csv.gz"): read_balance(anual_xl, anual_wb, "Anual", year_cols=True),
+        ("anual", "balance_pib.csv.gz"): read_balance(anual_xl, anual_wb, "%PIB-DANE anual", year_cols=True),
+        ("mensual", "balance_cop.csv.gz"): read_balance(mensual_xl, mensual_wb, "Mensual ($MM)"),
+        ("mensual", "balance_pib.csv.gz"): read_balance(mensual_xl, mensual_wb, "Mensual (% del PIB)"),
+        ("trimestral", "balance_cop.csv.gz"): read_balance(mensual_xl, mensual_wb, "Trimestral ($MM)"),
+        ("trimestral", "balance_pib.csv.gz"): read_balance(mensual_xl, mensual_wb, "Trimestral (% del PIB)"),
     }
 
     for (folder, name), df in outputs.items():
@@ -156,14 +157,14 @@ def main():
         top_level = df["Concepto"].str.match(r"^\d\.")
         assert (df.loc[top_level, "Grupo"] == "").all(), f"{folder}/{name}: top-level row has a non-empty Grupo"
     for grain in ("anual", "mensual", "trimestral"):
-        cop = outputs[(grain, "balance_cop.csv")]
-        pib = outputs[(grain, "balance_pib.csv")]
+        cop = outputs[(grain, "balance_cop.csv.gz")]
+        pib = outputs[(grain, "balance_pib.csv.gz")]
         # row-count parity only: source sheets occasionally reword a Concepto slightly
         # between the COP and %PIB versions of the same table (e.g. the Anual sheets'
         # row 41), so exact label equality isn't a reliable invariant
-        assert len(cop) == len(pib), f"{grain}: balance_cop.csv/balance_pib.csv row count mismatch"
+        assert len(cop) == len(pib), f"{grain}: balance_cop.csv.gz/balance_pib.csv.gz row count mismatch"
 
-    preliminary_years = outputs[("anual", "balance_cop.csv")].attrs["preliminary_years"]
+    preliminary_years = outputs[("anual", "balance_cop.csv.gz")].attrs["preliminary_years"]
     readme = {**README, "anual": _anual_readme(preliminary_years)}
 
     for folder in {folder for folder, _ in outputs}:
@@ -173,11 +174,11 @@ def main():
 
     for (folder, name), df in outputs.items():
         path = os.path.join(out_dir, folder, name)
-        df.to_csv(path, index=False)
+        df.to_csv(path, index=False, compression=GZIP)
         print(f"{os.path.join(folder, name)}: {len(df)} rows")
 
     pd.DataFrame({"year": preliminary_years}).to_csv(
-        os.path.join(out_dir, "anual", "preliminary_years.csv"), index=False
+        os.path.join(out_dir, "anual", "preliminary_years.csv.gz"), index=False, compression=GZIP
     )
 
     print(f"\nSaved {len(outputs)} CSVs to {out_dir}")

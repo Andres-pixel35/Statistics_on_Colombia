@@ -11,7 +11,7 @@ from generalities.function import (highlight_selectbox, get_valid_presidents,
 
 CONCEPTS = {"Wage": "Salario", "Transportation Allowance": "Auxilio"}
 SUM_LABEL = "Wage + Transportation Allowance"
-CPI_PATH = BASE_DIR / "data/banco_republica/CPI/city/Total_Nacional.csv"
+CPI_PATH = BASE_DIR / "data/banco_republica/CPI/city/Total_Nacional.csv.gz"
 BASE_YEAR = 2000
 
 

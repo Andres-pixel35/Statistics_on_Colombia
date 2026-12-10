@@ -5,7 +5,7 @@ from generalities.demography_generalities.migration import VIEW
 from generalities.i18n import t
 
 
-path_population = BASE_DIR / "data/dane/population/nacional.csv"
+path_population = BASE_DIR / "data/dane/population/nacional.csv.gz"
 
 population_df = load_csv(path_population)
 

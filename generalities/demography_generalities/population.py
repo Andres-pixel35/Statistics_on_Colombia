@@ -1,9 +1,9 @@
 from generalities.function import BASE_DIR, PREV_YEAR  # PREV_YEAR re-exported for demography consumers
 
 POP_PATHS = {
-    "national":     BASE_DIR / "data/dane/population/nacional.csv",
-    "departmental": BASE_DIR / "data/dane/population/departamental.csv",
-    "municipal":    BASE_DIR / "data/dane/population/municipal.csv",
+    "national":     BASE_DIR / "data/dane/population/nacional.csv.gz",
+    "departmental": BASE_DIR / "data/dane/population/departamental.csv.gz",
+    "municipal":    BASE_DIR / "data/dane/population/municipal.csv.gz",
 }
 
 # gender → aggregate (whole-population) column

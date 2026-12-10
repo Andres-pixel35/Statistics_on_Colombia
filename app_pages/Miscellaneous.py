@@ -6,12 +6,12 @@ from generalities.miscellaneous_generalities.rates import VIEW
 from generalities.i18n import t
 
 
-path_exchange_rate = BASE_DIR / "data/banco_republica/miscellaneous/trm.csv"
-path_policy_rate = BASE_DIR / "data/banco_republica/miscellaneous/tasa_monetaria.csv"
-path_minimum_wage = BASE_DIR / "data/banco_republica/miscellaneous/salario_minimo.csv"
-path_lending_rate = BASE_DIR / "data/banco_republica/miscellaneous/tasa_colocacion.csv"
-path_cpi = BASE_DIR / "data/banco_republica/CPI/city/Total_Nacional.csv"
-path_real_annual = BASE_DIR / "data/banco_republica/GDP/real_annual.csv"
+path_exchange_rate = BASE_DIR / "data/banco_republica/miscellaneous/trm.csv.gz"
+path_policy_rate = BASE_DIR / "data/banco_republica/miscellaneous/tasa_monetaria.csv.gz"
+path_minimum_wage = BASE_DIR / "data/banco_republica/miscellaneous/salario_minimo.csv.gz"
+path_lending_rate = BASE_DIR / "data/banco_republica/miscellaneous/tasa_colocacion.csv.gz"
+path_cpi = BASE_DIR / "data/banco_republica/CPI/city/Total_Nacional.csv.gz"
+path_real_annual = BASE_DIR / "data/banco_republica/GDP/real_annual.csv.gz"
 
 exchange_rate_df = load_csv(path_exchange_rate).rename(columns={"﻿Fecha": "Fecha"})
 policy_rate_df = load_csv(path_policy_rate)

@@ -5,13 +5,13 @@ from generalities.function import BASE_DIR
 DEFICIT_BASE = BASE_DIR / "data/hacienda/deficit"
 
 # Years the source marks as not-yet-final (Annual view's "preliminary" caption).
-PRELIMINARY_YEARS = pd.read_csv(DEFICIT_BASE / "anual" / "preliminary_years.csv")["year"].tolist()
+PRELIMINARY_YEARS = pd.read_csv(DEFICIT_BASE / "anual" / "preliminary_years.csv.gz")["year"].tolist()
 
 # Frequency -> subfolder; also the Frequency selectbox's options, in display order.
 FREQUENCIES = {"Annual": "anual", "Quarterly": "trimestral", "Monthly": "mensual"}
 
 # Unit -> filename. "% of GDP" is precomputed by the source against DANE nominal GDP.
-UNITS = {"COP": "balance_cop.csv", "% of GDP": "balance_pib.csv"}
+UNITS = {"COP": "balance_cop.csv.gz", "% of GDP": "balance_pib.csv.gz"}
 UNIT_AXIS = {"COP": "Trillion (COP)", "% of GDP": "% of GDP"}
 COP_SCALE = 1_000  # miles de millones -> Trillion (COP); see CLAUDE.md deficit.py section
 
