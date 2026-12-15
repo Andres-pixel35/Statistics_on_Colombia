@@ -54,7 +54,7 @@ def render_minimum_wage(df: pd.DataFrame, trm_df: pd.DataFrame) -> None:
 
     if show_real:
         cpi_annual = series_year_axis(to_datatime(load_csv(CPI_PATH), False), SeriesSpec("Índice ", "CPI"), [])["CPI"]
-        full = full * (cpi_annual.loc[BASE_YEAR] / cpi_annual.reindex(full.index))
+        full = (full * (cpi_annual.loc[BASE_YEAR] / cpi_annual.reindex(full.index))).dropna()
         label = t("{label} (Real)").format(label=t(label))
 
     if method == "Growth":
