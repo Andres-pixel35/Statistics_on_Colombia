@@ -2,7 +2,7 @@ import os
 import pandas as pd
 GZIP = {"method": "gzip", "mtime": 0}  # mtime=0: re-runs write identical bytes, so git sees no spurious changes
 
-src_path = "../data/original/hacienda/debt/total.xls"
+src_path = "../data/original/hacienda/debt/total.xlsx"
 out_dir = "../data/hacienda/debt"
 
 HEADER_LABELS = {"Corte a", "Fecha corte", "Fecha"}
